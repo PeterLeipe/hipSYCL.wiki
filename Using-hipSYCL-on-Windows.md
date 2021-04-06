@@ -76,6 +76,10 @@ If the MS Store always opens, when executing `python`, remove the dummy `python.
 ### Missing CUDA symbols while linking hipSYCL
 Ensure to have the `bin` (usually in "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v<version_number>\bin" ) folder of the NVIDIA Toolkit added to your System `PATH` 
 
+### Missing boost libs libboost_context-clangw11-s-x64-1_75.lib or libboost_context-clangw11-s-x64-1_75.lib while running 'python syclcc'
+Add `-l<boost_dir>/stage/lib/libboost_context-clangw11-s-x64-1_75.lib` and `-l<boost_dir>/stage/lib/libboost_fiber-clangw11-s-x64-1_75.lib` to `"default-sequential-link-line"` and `"default-omp-link-line"` in file `hipSYCL\etc\hipSYCL\syclcc.json`.
+You might need to rename `<boost_dir>/stage/lib/libboost_context-clangw11-mt-s-x64-1_75.lib` and `<boost_dir>/stage/lib/libboost_context-clangw11-mt-s-x64-1_75.lib` to `<boost_dir>/stage/lib/libboost_context-clangw11-s-x64-1_75.lib` and `<boost_dir>/stage/lib/libboost_context-clangw11-s-x64-1_75.lib`
+
 ### Linker error with something like iterator level
 Make sure all your libraries are built with the same build type (debug vs. release).
 
