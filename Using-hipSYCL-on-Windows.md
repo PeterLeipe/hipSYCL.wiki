@@ -73,6 +73,9 @@ Ensure your python installation is activated (in case of virtual environments or
 
 If the MS Store always opens, when executing `python`, remove the dummy `python.exe`s as explained [here](https://stackoverflow.com/a/58773979/3452807).
 
+### Missing CUDA symbols while linking hipSYCL
+Ensure to have the `bin` (usually in "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v<version_number>\bin" ) folder of the NVIDIA Toolkit added to your System `PATH` 
+
 ### Linker error with something like iterator level
 Make sure all your libraries are built with the same build type (debug vs. release).
 
